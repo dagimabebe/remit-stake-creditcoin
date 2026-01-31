@@ -1,0 +1,12 @@
+[
+  {
+    "id": "US-MX",
+    "name": "United States to Mexico",
+    "riskScore": 10
+  },
+  {
+    "id": "UK-IN",
+    "name": "United Kingdom to India",
+    "riskScore": 15
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "name": "remitstack-monorepo",
+  "private": true,
+  "workspaces": [
+    "contracts",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "yarn workspace remitstack-contracts build && yarn workspace remitstack-backend build && yarn workspace remitstack-frontend build",
+    "test": "yarn workspace remitstack-contracts test && yarn workspace remitstack-backend test && yarn workspace remitstack-frontend test",
+    "count:files": "node -e \"const {execSync}=require('child_process'); const out=execSync('powershell -NoProfile -Command \\\"(Get-ChildItem -Recurse -File | Measure-Object).Count\\\"',{stdio:['ignore','pipe','ignore']}).toString().trim(); console.log(out);\"",
+    "contracts:deploy": "yarn workspace remitstack-contracts deploy",
+    "backend:dev": "yarn workspace remitstack-backend dev",
+    "frontend:dev": "yarn workspace remitstack-frontend dev",
+    "demo:seed": "yarn workspace remitstack-backend seed",
+    "prisma:migrate": "yarn workspace remitstack-backend prisma migrate dev"
+  }
+}

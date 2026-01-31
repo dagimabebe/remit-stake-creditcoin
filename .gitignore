@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+out
+cache_forge
+artifacts
+cache
+typechain-types
+.env
+.DS_Store
+coverage
+coverage.json

@@ -1,0 +1,6 @@
+[profile.default]
+src = "core"
+out = "out"
+libs = ["node_modules"]
+test = "test"
+cache_path  = "cache_forge"

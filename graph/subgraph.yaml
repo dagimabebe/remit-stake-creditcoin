@@ -1,0 +1,24 @@
+specVersion: 0.0.4
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: RemitStackVault
+    network: creditcoin-testnet
+    source:
+      address: "0x..."
+      abi: RemitStackVault
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.6
+      language: wasm/assemblyscript
+      entities:
+        - RemittanceDeposited
+        - LTVUpdated
+      abis:
+        - name: RemitStackVault
+          file: ../contracts/artifacts/core/RemitStackVault.sol/RemitStackVault.json
+      eventHandlers:
+        - event: RemittanceDeposited(indexed address,uint256,string)
+          handler: handleRemittanceDeposited
+      file: ./mappings.ts

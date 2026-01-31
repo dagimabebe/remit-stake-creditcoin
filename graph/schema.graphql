@@ -1,0 +1,16 @@
+type RemittanceDeposited @entity {
+  id: ID!
+  user: Bytes!
+  amount: BigInt!
+  corridorId: String!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+}
+
+type LTVUpdated @entity {
+  id: ID!
+  user: Bytes!
+  newLTV: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+}

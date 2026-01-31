@@ -1,0 +1,68 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Corridor {
+  id        String   @id @default(uuid())
+  name      String
+  riskScore Int
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  events    EventLedger[]
+}
+
+model Vault {
+  id             String   @id @default(uuid())
+  address        String   @unique
+  totalLiquidity Float    @default(0)
+  activeLoans    Int      @default(0)
+  createdAt      DateTime @default(now())
+}
+
+model User {
+  id             String   @id // Wallet address
+  totalRemitted  Float    @default(0)
+  remittanceCount Int     @default(0)
+  currentLTV     Int      @default(0)
+  creditLimit    Float    @default(0)
+  loans          Loan[]
+  events         EventLedger[]
+}
+
+model Loan {
+  id           String      @id @default(uuid())
+  userId       String
+  user         User        @relation(fields: [userId], references: [id])
+  amount       Float
+  ltvSnapshot  Int
+  status       String      // PENDING, ACTIVE, REPAID, DEFAULTED
+  txHash       String?
+  createdAt    DateTime    @default(now())
+  repayments   Repayment[]
+}
+
+model Repayment {
+  id        String   @id @default(uuid())
+  loanId    String
+  loan      Loan     @relation(fields: [loanId], references: [id])
+  amount    Float
+  txHash    String?
+  createdAt DateTime @default(now())
+}
+
+model EventLedger {
+  id         String   @id @default(uuid())
+  type       String   // REMITTANCE, LOAN, REPAYMENT
+  payload    Json
+  corridorId String?
+  corridor   Corridor? @relation(fields: [corridorId], references: [id])
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id])
+  createdAt  DateTime @default(now())
+}
